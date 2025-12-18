@@ -1,5 +1,5 @@
 import { STORAGE_TOKEN } from '.'
-import { type ApiResponse, type FilterOptions } from '../models'
+import { type FilterOptions } from '../models'
 import { ResponseError } from './response-error.utils'
 
 export const generateQueryParams = (filterOptions: FilterOptions): string => {
@@ -21,28 +21,28 @@ export const generateQueryParams = (filterOptions: FilterOptions): string => {
 
 export const handleResponseErrors = async (response: Response) => {
   if (!response.ok) {
-    const errorResponse: ApiResponse = await response.json()
-    const error = new ResponseError(
-      'Ocurrio un error al realizar la solicitud',
-      errorResponse
-    )
+    const errorResponse = await response.json()
+    const errorMessage = errorResponse.message || errorResponse.error || 'Error en la solicitud'
+    const error = new ResponseError(errorMessage, errorResponse)
     throw error
   }
 }
 
 export const fetchData = async (url: string, options?: RequestInit) => {
   const token = localStorage.getItem(STORAGE_TOKEN)
-  const authorizationHeader = {
-    Authorization: `Bearer ${token}`,
-    'Content-Type': 'application/json'
+  
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    ...((options?.headers as Record<string, string>) || {})
+  }
+
+  if (token) {
+    headers.Authorization = `Bearer ${token}`
   }
 
   const requestOptions: RequestInit = {
     ...options,
-    headers: {
-      ...options?.headers,
-      ...authorizationHeader
-    }
+    headers
   }
 
   const response = await fetch(url, requestOptions)

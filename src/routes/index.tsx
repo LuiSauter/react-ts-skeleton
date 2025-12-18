@@ -1,27 +1,37 @@
 import { Route, Routes as BaseRoutes } from 'react-router-dom'
-import { PrivateRoutes, PublicRoutes } from '../utils/routes.utils'
+import { PublicRoutes, ClientRoutes, AdminRoutes } from '../utils/routes.utils'
 import ProtectedRoute from './protectedRoute'
-import Private from './private.routes'
+import ClientPrivateRoutes from './client.routes'
+import AdminPrivateRoutes from './admin.routes'
 import { lazy } from 'react'
 
-const LoginPage = lazy(() => import('@/pages/login'))
-const RegisterPage = lazy(() => import('@/pages/register'))
 const LandingPage = lazy(() => import('@/pages/landing'))
+const ClientLogin = lazy(() => import('@/pages/client/login'))
+const ClientRegister = lazy(() => import('@/pages/client/register'))
+const AdminLogin = lazy(() => import('@/pages/admin/login'))
 
 const Routes = () => {
   return (
     <BaseRoutes>
-      {/* Rutas públicas, pero si ya está autenticado ocultar dichas rutas */}
       <Route path={PublicRoutes.LANDING} element={<LandingPage />} />
-      <Route element={<ProtectedRoute redirectTo={PrivateRoutes.DASHBOARD} />}>
-        <Route path={PublicRoutes.LOGIN} element={<LoginPage />} />
-        <Route path={PublicRoutes.REGISTER} element={<RegisterPage />} />
+      
+      <Route element={<ProtectedRoute redirectTo={ClientRoutes.DASHBOARD} />}>
+        <Route path={PublicRoutes.CLIENT_LOGIN} element={<ClientLogin />} />
+        <Route path={PublicRoutes.CLIENT_REGISTER} element={<ClientRegister />} />
       </Route>
-      {/* Rutas privadas */}
-      <Route element={<ProtectedRoute isPrivate redirectTo={PublicRoutes.LOGIN} />}>
-        <Route path='/*' element={<Private />} />
+
+      <Route element={<ProtectedRoute redirectTo={AdminRoutes.DASHBOARD} />}>
+        <Route path={PublicRoutes.ADMIN_LOGIN} element={<AdminLogin />} />
       </Route>
-    </BaseRoutes >
+
+      <Route element={<ProtectedRoute isPrivate userType="client" redirectTo={PublicRoutes.CLIENT_LOGIN} />}>
+        <Route path='/app/*' element={<ClientPrivateRoutes />} />
+      </Route>
+
+      <Route element={<ProtectedRoute isPrivate userType="admin" redirectTo={PublicRoutes.ADMIN_LOGIN} />}>
+        <Route path='/admin/*' element={<AdminPrivateRoutes />} />
+      </Route>
+    </BaseRoutes>
   )
 }
 

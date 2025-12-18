@@ -1,17 +1,15 @@
 import { createContext, useEffect, useState } from 'react'
-import { useDispatch } from 'react-redux'
 import { STORAGE_TOKEN, authStatus, getStorage } from '../utils'
 import { type AuthContextState } from '../models'
-import { resetUser } from '@/redux/slices/user.slice'
 import { type ChildrenProps } from '@/models/common.model'
+import { useStore } from '@/store'
 
 export const AuthContext = createContext<AuthContextState>({} as AuthContextState)
 
 export const AuthProvider = ({ children }: ChildrenProps) => {
   const [status, setStatus] = useState<authStatus>(authStatus.loading)
   const [error, setError] = useState<string[]>([])
-
-  const dispatch = useDispatch()
+  const { auth } = useStore()
 
   useEffect(() => {
     if (error.length > 0) {
@@ -23,17 +21,22 @@ export const AuthProvider = ({ children }: ChildrenProps) => {
   }, [error])
 
   useEffect(() => {
-    const checkAuthStatus = () => {
+    const checkAuthStatus = async () => {
       const accessToken = getStorage(STORAGE_TOKEN)
       if (!accessToken) {
-        setStatus(authStatus.authenticated)
-        dispatch(resetUser())
+        setStatus(authStatus.unauthenticated)
         return
       }
-      setStatus(authStatus.authenticated)
+
+      try {
+        const isValid = await auth.checkToken()
+        setStatus(isValid ? authStatus.authenticated : authStatus.unauthenticated)
+      } catch {
+        setStatus(authStatus.unauthenticated)
+      }
     }
+    
     checkAuthStatus()
-    return () => { }
   }, [])
 
   return (
