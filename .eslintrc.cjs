@@ -1,47 +1,42 @@
-module.exports = {
-    "env": {
-        "browser": true,
-        "es2021": true
+import js from '@eslint/js'
+import globals from 'globals'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
+import tseslint from 'typescript-eslint'
+import react from 'eslint-plugin-react'
+
+export default tseslint.config(
+  { ignores: ['dist', 'node_modules', 'coverage'] },
+  {
+    extends: [js.configs.recommended, ...tseslint.configs.recommendedTypeChecked],
+    files: ['**/*.{ts,tsx}'],
+    languageOptions: {
+      ecmaVersion: 2020,
+      globals: globals.browser,
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
     },
-    "extends": [
-        "standard-with-typescript",
-        "plugin:react/recommended"
-    ],
-    "overrides": [
-        {
-            "env": {
-                "node": true
-            },
-            "files": [
-                ".eslintrc.{js,cjs}"
-            ],
-            "parserOptions": {
-                "sourceType": "script"
-            }
-        }
-    ],
-    "parserOptions": {
-        "ecmaVersion": "latest",
-        "sourceType": "module",
-        project: ['./tsconfig.json', './tsconfig.node.json'],
+    plugins: {
+      'react-hooks': reactHooks,
+      'react-refresh': reactRefresh,
+      react,
     },
-    "plugins": [
-        "react"
-    ],
-    "rules": {
-        "@typescript-eslint/explicit-function-return-type": "off",
-        "@typescript-eslint/space-before-function-paren": "off",
-        "react/react-in-jsx-scope": "off",
-        "@typescript-eslint/strict-boolean-expressions": "off",
-        "@typescript-eslint/consistent-type-assertions": "off",
-        "@typescript-eslint/triple-slash-reference": "off",
-        "@typescript-eslint/no-non-null-assertion": "off",
-        "@typescript-eslint/promise-function-async": "off",
+    rules: {
+      ...reactHooks.configs.recommended.rules,
+      'react-refresh/only-export-components': [
+        'warn',
+        { allowConstantExport: true },
+      ],
+      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-explicit-any': 'warn',
+      'react/react-in-jsx-scope': 'off',
     },
-    "ignorePatterns": [".eslintrc.cjs", "vitest.config.ts", "vite.config.ts"],
-    "settings": {
-        "react": {
-            "version": "detect"
-        }
-    }
-}
+    settings: {
+      react: {
+        version: 'detect',
+      },
+    },
+  },
+)
