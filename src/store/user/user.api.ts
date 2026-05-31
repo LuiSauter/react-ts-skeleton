@@ -1,13 +1,14 @@
 import { buildUrl, ENDPOINTS, fetchData, generateQueryParams } from '@/utils'
 import { type ApiResponse } from '../types'
 import { type UserModel, type CreateUserRequest, type UpdateUserRequest, type FetchUsersOptions } from './user.types'
+import { Order } from '@/models'
 
 export const userApi = {
   getAll: async (options?: FetchUsersOptions): Promise<ApiResponse<UserModel[]>> => {
     const queryParams = options ? generateQueryParams({
       offset: options.offset || 0,
       limit: options.limit || 10,
-      order: options.order || 'ASC',
+      order: options.order as Order.asc ?? Order.asc,
       attr: options.attr,
       value: options.value
     }) : ''

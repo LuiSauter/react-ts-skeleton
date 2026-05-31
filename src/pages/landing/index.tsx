@@ -7,7 +7,7 @@ const LandingPage = () => {
       <nav className='container mx-auto px-6 py-4'>
         <div className='flex justify-between items-center'>
           <div className='text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent'>
-            DevHooh
+            React Template
           </div>
           <div className='flex gap-4'>
             <Link 
@@ -29,11 +29,10 @@ const LandingPage = () => {
       <main className='container mx-auto px-6 py-20'>
         <div className='text-center max-w-4xl mx-auto'>
           <h1 className='text-6xl font-bold mb-6 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent'>
-            Welcome to DevHooh
+            Welcome to React Template
           </h1>
           <p className='text-xl text-gray-600 mb-12 leading-relaxed'>
-            A modern platform designed for seamless collaboration between clients and administrators.
-            Experience the power of efficient project management.
+            This is a modern React template designed to kickstart your projects with a robust structure, seamless routing, and a clean user interface. Whether you're building a client-facing application or an admin dashboard, this template provides the foundation you need to create stunning and functional web applications with ease.
           </p>
           
           <div className='grid md:grid-cols-2 gap-8 mt-16'>
@@ -45,7 +44,7 @@ const LandingPage = () => {
               </div>
               <h3 className='text-2xl font-bold mb-3 text-gray-800'>For Clients</h3>
               <p className='text-gray-600 mb-6'>
-                Access your personalized dashboard, manage projects, and track progress in real-time.
+                Access personalized dashboards, manage your profile, and interact with our services seamlessly.
               </p>
               <Link 
                 to={PublicRoutes.CLIENT_LOGIN}
@@ -64,7 +63,7 @@ const LandingPage = () => {
               </div>
               <h3 className='text-2xl font-bold mb-3 text-gray-800'>For Administrators</h3>
               <p className='text-gray-600 mb-6'>
-                Full system control, user management, analytics, and comprehensive oversight tools.
+                Manage users, oversee system operations, and ensure everything runs smoothly with our admin dashboard.
               </p>
               <Link 
                 to={PublicRoutes.ADMIN_LOGIN}
